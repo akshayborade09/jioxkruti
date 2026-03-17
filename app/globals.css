@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --color-accent-start: #ec4899; /* pink-500 */
+  --color-accent-end: #f97316; /* orange-500 */
+}
+
+html,
+body {
+  background-color: #ffffff; /* white */
+  color: #18181b; /* zinc-900 */
+  overflow: hidden;
+  height: 100dvh;
+  margin: 0;
+}
+
+/* Hide scrollbar but keep functionality */
+.snap-y::-webkit-scrollbar {
+  display: none;
+}
+.snap-y {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::selection {
+  background-color: rgba(236, 72, 153, 0.2);
+  color: #18181b;
+}
