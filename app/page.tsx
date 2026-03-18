@@ -95,7 +95,7 @@ export default function Home() {
           <img
             src="/assets/kruti-logo.png"
             alt="Kruti AI"
-            className="w-24 h-24 md:w-32 md:h-32 rounded-3xl "
+            className="w-24 h-24 md:w-32 md:h-32 rounded-[2rem]"
           />
         </motion.div>
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold tracking-tight mb-6 text-zinc-900">
