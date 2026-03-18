@@ -18,7 +18,7 @@ const GradientText = ({ children, className = "" }: { children: React.ReactNode;
 const Section = ({ children, className = "", id }: { children: React.ReactNode; className?: string; id?: string }) => (
   <section
     id={id}
-    className="h-dvh flex flex-col snap-start snap-always"
+    className="h-dvh flex flex-col snap-start snap-always bg-gray-100/80"
   >
     <motion.div
       initial={{ opacity: 0 }}
@@ -37,11 +37,13 @@ const ShowcaseSection = ({ title, imageSrc, wide = false }: { title: string; ima
     <h3 className="text-2xl md:text-4xl font-display font-bold text-zinc-900 mb-12">
       {title}
     </h3>
-    <img
-      src={imageSrc}
-      alt={title}
-      className={`h-auto max-h-[80dvh] object-contain ${wide ? 'max-w-[95vw]' : 'max-w-4xl'}`}
-    />
+    <div className={`rounded-2xl overflow-hidden ${wide ? 'max-w-[95vw]' : 'max-w-4xl'}`}>
+      <img
+        src={imageSrc}
+        alt={title}
+        className="h-auto max-h-[80dvh] object-contain"
+      />
+    </div>
   </Section>
 );
 
@@ -102,7 +104,7 @@ export default function Home() {
         <p className="text-xl md:text-2xl text-zinc-500 max-w-3xl mb-10 font-light leading-relaxed">
           Agentic Chat Assistant Platform leveraging the OLA ecosystem to create native, culturally-grounded AI experiences for India.
         </p>
-        <div className="w-full max-w-5xl rounded-2xl overflow-visible border border-zinc-200">
+        <div className="w-full max-w-5xl rounded-2xl overflow-hidden border border-zinc-200">
           <video
             src="/assets/intro video.mp4"
             autoPlay
@@ -217,7 +219,7 @@ export default function Home() {
         </div>
         <div className="grid grid-cols-2 gap-4 w-full max-w-5xl">
           {["ftux1", "ftux2", "ftux3", "ftux4"].map((name) => (
-            <div key={name} className="rounded-2xl overflow-visible border border-zinc-200">
+            <div key={name} className="rounded-2xl overflow-hidden border border-zinc-200">
               <video
                 src={`/assets/${name}.mp4`}
                 autoPlay
@@ -348,7 +350,9 @@ export default function Home() {
           ].map((img, i) => (
             <div key={i} className="flex flex-col items-center gap-4">
               <span className="text-lg font-display font-semibold text-zinc-700">{img.label}</span>
-              <img src={img.src} alt={img.alt} className="max-h-[70dvh] object-contain rounded-2xl" />
+              <div className="rounded-2xl overflow-hidden">
+                <img src={img.src} alt={img.alt} className="max-h-[70dvh] object-contain" />
+              </div>
             </div>
           ))}
         </div>
@@ -365,7 +369,9 @@ export default function Home() {
           ].map((img, i) => (
             <div key={i} className="flex flex-col items-center gap-4">
               <span className="text-lg font-display font-semibold text-zinc-700">{img.label}</span>
-              <img src={img.src} alt={img.alt} className="max-h-[70dvh] object-contain rounded-2xl" />
+              <div className="rounded-2xl overflow-hidden">
+                <img src={img.src} alt={img.alt} className="max-h-[70dvh] object-contain" />
+              </div>
             </div>
           ))}
         </div>
@@ -379,7 +385,7 @@ export default function Home() {
             Smart Informational AI — structured, minimal, clean, card-based UI infused with elements of Indian culture and motifs.
           </p>
         </div>
-        <div className="w-full max-w-[95vw] rounded-2xl overflow-visible">
+        <div className="w-full max-w-[95vw] rounded-2xl overflow-hidden">
           <img
             src="/assets/visual-identity.png"
             alt="Visual Identity"
